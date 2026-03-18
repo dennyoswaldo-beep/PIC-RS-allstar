@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PIC RS — Allstar Miracle</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:wght@700&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F4F3EF;
+  --surface: #FFFFFF;
+  --surface2: #F9F8F5;
+  --border: #E4E2D9;
+  --border-mid: #D0CEC5;
+  --text-1: #1A1A18;
+  --text-2: #5A5A56;
+  --text-3: #9A9A96;
+  --accent: #1D9E75;
+  --accent-light: #E1F5EE;
+  --accent-mid: #5DCAA5;
+  --accent-dark: #0F6E56;
+  --danger: #C0392B;
+  --tag-bg: #EEF9F5;
+  --tag-text: #0F6E56;
+  --radius: 12px;
+  --radius-lg: 20px;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-1);
+  min-height: 100vh;
+}
+
+/* ===== TOP NAV ===== */
+.nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.nav-title {
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.nav-sub {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 1px;
+}
+
+/* Tab switcher */
+.tabs {
+  display: flex;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+.tab-btn {
+  padding: 7px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.tab-btn.active {
+  background: var(--surface);
+  color: var(--text-1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main { max-width: 780px; margin: 0 auto; padding: 28px 20px 60px; }
+
+/* Panels */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ===== DIRECTORY PANEL ===== */
+.dir-header { margin-bottom: 20px; }
+.dir-title { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+.dir-sub { font-size: 13px; color: var(--text-2); }
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+.search-wrap {
+  flex: 1;
+  position: relative;
+}
+.search-wrap input {
+  width: 100%;
+  height: 46px;
+  padding: 0 16px 0 44px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  color: var(--text-1);
+  transition: border-color .15s, box-shadow .15s;
+}
+.search-wrap input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(29,158,117,0.12);
+}
+.search-wrap input::placeholder { color: var(--text-3); }
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  pointer-events: none;
+}
+.filter-select {
+  height: 46px;
+  padding: 0 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  color: var(--text-1);
+  cursor: pointer;
+  min-width: 160px;
+  transition: border-color .15s;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239A9A96' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+.filter-select:focus { border-color: var(--accent); }
+
+.stats-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.stat-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--text-2);
+}
+.stat-pill span { font-weight: 700; color: var(--text-1); }
+.stat-pill.green { background: var(--accent-light); border-color: var(--accent-mid); color: var(--accent-dark); }
+.stat-pill.green span { color: var(--accent-dark); }
+
+/* Cards list */
+.rs-list { display: flex; flex-direction: column; gap: 10px; }
+
+.rs-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.rs-card:hover {
+  border-color: var(--accent-mid);
+  box-shadow: 0 2px 12px rgba(29,158,117,0.08);
+}
+.rs-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.rs-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.3;
+  flex: 1;
+  margin-right: 10px;
+}
+.rs-area-tag {
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.rs-pics {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pic-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pic-avatar {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  flex-shrink: 0;
+}
+.pic-info { flex: 1; }
+.pic-name { font-size: 13px; font-weight: 600; color: var(--text-1); }
+.pic-phone { font-size: 12px; color: var(--text-2); margin-top: 1px; }
+.wa-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  background: #25D366;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s;
+  flex-shrink: 0;
+}
+.wa-btn:hover { background: #1da851; }
+
+/* Group separator */
+.rs-group { margin-bottom: 24px; }
+.group-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-3);
+  margin-bottom: 10px;
+  padding-left: 2px;
+}
+
+/* Empty / loading states */
+.state-box {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-3);
+}
+.state-box svg { margin: 0 auto 16px; display: block; opacity: .35; }
+.state-box p { font-size: 14px; }
+.state-box small { font-size: 12px; display: block; margin-top: 4px; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+.loading-pulse { animation: pulse 1.2s ease-in-out infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--border) 25%, var(--bg) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  border-radius: 6px;
+  height: 14px;
+}
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ===== FORM PANEL ===== */
+.form-header { margin-bottom: 24px; }
+.form-title { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+.form-sub { font-size: 13px; color: var(--text-2); }
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 28px 24px;
+}
+.form-group { margin-bottom: 18px; }
+label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+label .req { color: var(--accent); margin-left: 2px; }
+.inp-wrap { position: relative; }
+.inp-wrap input { padding-left: 42px; }
+.inp-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; display: flex; }
+input[type=text], input[type=tel] {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text-1);
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+  -webkit-appearance: none;
+}
+input[type=text]::placeholder, input[type=tel]::placeholder { color: var(--text-3); }
+input[type=text]:focus, input[type=tel]:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(29,158,117,0.12); }
+input.error { border-color: var(--danger); background: #fff8f8; }
+.err-msg { font-size: 12px; color: var(--danger); margin-top: 5px; display: none; }
+.err-msg.show { display: block; }
+
+.btn-submit {
+  width: 100%;
+  height: 52px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.btn-submit:hover:not(:disabled) { background: var(--accent-dark); }
+.btn-submit:active:not(:disabled) { transform: scale(0.98); }
+.btn-submit:disabled { background: #B5B5B0; cursor: not-allowed; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: none; }
+.btn-submit.loading .spinner { display: block; }
+.btn-submit.loading .btn-label { display: none; }
+
+.success-box { display: none; background: var(--accent-light); border: 1px solid var(--accent-mid); border-radius: 10px; padding: 16px 18px; margin-top: 14px; gap: 12px; align-items: flex-start; }
+.success-box.show { display: flex; }
+.success-icon { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.success-text { font-size: 13px; color: var(--accent-dark); line-height: 1.6; }
+.success-text strong { font-weight: 700; display: block; margin-bottom: 2px; }
+.btn-lagi { width: 100%; height: 44px; background: transparent; color: var(--accent-dark); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 600; border: 1.5px solid var(--accent); border-radius: 10px; cursor: pointer; margin-top: 10px; transition: background .15s; display: none; }
+.btn-lagi.show { display: block; }
+.btn-lagi:hover { background: var(--accent-light); }
+
+@media (max-width: 600px) {
+  .nav-sub { display: none; }
+  .tab-btn { padding: 7px 12px; font-size: 12px; }
+  .form-card { padding: 20px 16px 18px; }
+  .search-bar { flex-wrap: wrap; }
+  .filter-select { min-width: 100%; }
+  .rs-card-top { flex-direction: column; gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-dot"></div>
+    <div>
+      <div class="nav-title">Allstar Miracle</div>
+      <div class="nav-sub">Database PIC Rumah Sakit</div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('directory')">
+      <span>Cari PIC</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('form')">
+      <span>+ Tambah</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- DIRECTORY PANEL -->
+  <div class="panel active" id="panel-directory">
+    <div class="dir-header">
+      <div class="dir-title">Cari PIC Rumah Sakit</div>
+      <div class="dir-sub">Ketik nama RS atau pilih area untuk filter data.</div>
+    </div>
+
+    <div class="search-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" width="17" height="17" viewBox="0 0 17 17" fill="none">
+          <circle cx="7.5" cy="7.5" r="5.5" stroke="#9A9A96" stroke-width="1.4"/>
+          <path d="M11.5 11.5L15 15" stroke="#9A9A96" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Cari nama RS, PIC, atau nomor..." oninput="renderDirectory()"/>
+      </div>
+      <select class="filter-select" id="areaFilter" onchange="renderDirectory()">
+        <option value="">Semua Area</option>
+      </select>
+    </div>
+
+    <div class="stats-row" id="statsRow">
+      <div class="stat-pill loading-pulse" style="width:120px;height:28px;background:var(--border);border-radius:20px;"></div>
+      <div class="stat-pill loading-pulse" style="width:100px;height:28px;background:var(--border);border-radius:20px;"></div>
+    </div>
+
+    <div id="directoryList">
+      <div class="state-box">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#9A9A96" stroke-width="1.5"/><path d="M20 12v8l5 3" stroke="#9A9A96" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <p class="loading-pulse">Memuat data dari Google Sheets...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM PANEL -->
+  <div class="panel" id="panel-form">
+    <div class="form-header">
+      <div class="form-title">Tambah Data PIC</div>
+      <div class="form-sub">Data langsung masuk ke sheet PIC RS tim Allstar.</div>
+    </div>
+    <div class="form-card">
+      <form id="picForm" novalidate>
+
+        <div class="form-group">
+          <label for="namaRS">Nama Rumah Sakit <span class="req">*</span></label>
+          <div class="inp-wrap">
+            <span class="inp-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="5" width="12" height="9" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M5 5V4a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.2"/><rect x="6.5" y="8" width="3" height="3" rx=".5" stroke="currentColor" stroke-width="1"/></svg></span>
+            <input type="text" id="f-namaRS" placeholder="cth: Siloam Kebon Jeruk" autocomplete="off"/>
+          </div>
+          <div class="err-msg" id="err-namaRS">Wajib diisi.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-area">Area / Kota <span class="req">*</span></label>
+          <div class="inp-wrap">
+            <span class="inp-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5A4.5 4.5 0 0 1 12.5 6c0 3-4.5 8.5-4.5 8.5S3.5 9 3.5 6A4.5 4.5 0 0 1 8 1.5Z" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="6" r="1.5" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            <input type="text" id="f-area" placeholder="cth: Jakarta Selatan, Tangerang..." autocomplete="off"/>
+          </div>
+          <div class="err-msg" id="err-area">Wajib diisi.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-namaPIC">Nama PIC <span class="req">*</span></label>
+          <div class="inp-wrap">
+            <span class="inp-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M2 13.5c0-2.5 2.5-4 6-4s6 1.5 6 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+            <input type="text" id="f-namaPIC" placeholder="cth: Selly, dr. Budi, (BD) Triana..." autocomplete="off"/>
+          </div>
+          <div class="err-msg" id="err-namaPIC">Wajib diisi.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-noContact">No. Phone / WhatsApp <span class="req">*</span></label>
+          <div class="inp-wrap">
+            <span class="inp-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 2h2.5l1 3-1.5 1a9 9 0 0 0 4 4l1-1.5 3 1V13a1 1 0 0 1-1 1C5.5 14 2 9 2 3a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span>
+            <input type="tel" id="f-noContact" placeholder="cth: 08123456789" autocomplete="off"/>
+          </div>
+          <div class="err-msg" id="err-noContact">Wajib diisi.</div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btnSubmit">
+          <div class="spinner"></div>
+          <span class="btn-label">Simpan ke Database</span>
+        </button>
+
+        <div class="success-box" id="successBox">
+          <div class="success-icon"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5l3 3 5-5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="success-text"><strong>Tersimpan!</strong>Data PIC berhasil masuk ke sheet tim. Terima kasih!</div>
+        </div>
+
+        <button type="button" class="btn-lagi" id="btnLagi">+ Tambah Data Lagi</button>
+      </form>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ============================================================
+// GANTI URL INI setelah deploy Apps Script
+// ============================================================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbykI20NRT_uk4li8Kk0NS-V2JV6_htJgPm3djhnKYRz0gWvo0QyAPZjSt8LWeadhPcr/exec";
+
+// ===== STATE =====
+let allData = [];
+let loaded = false;
+
+// ===== TAB SWITCH =====
+function switchTab(tab) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if (tab === 'directory' && !loaded) loadDirectory();
+}
+
+// ===== LOAD DATA =====
+async function loadDirectory() {
+  try {
+    const res = await fetch(SCRIPT_URL, { method: 'GET' });
+    const json = await res.json();
+    if (json.status === 'success') {
+      allData = json.data;
+      loaded = true;
+      buildAreaFilter();
+      renderDirectory();
+    } else {
+      showError(json.message);
+    }
+  } catch(e) {
+    showError("Gagal memuat data. Cek koneksi atau URL script.");
+  }
+}
+
+function showError(msg) {
+  document.getElementById('directoryList').innerHTML = `
+    <div class="state-box">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#C0392B" stroke-width="1.5" opacity=".4"/><path d="M20 13v8M20 26v1" stroke="#C0392B" stroke-width="2" stroke-linecap="round"/></svg>
+      <p style="color:#C0392B">Gagal memuat data</p>
+      <small style="color:#9A9A96">${msg}</small>
+      <button onclick="loadDirectory()" style="margin-top:12px;padding:8px 20px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:600">Coba Lagi</button>
+    </div>`;
+  document.getElementById('statsRow').innerHTML = '';
+}
+
+// ===== AREA FILTER =====
+function buildAreaFilter() {
+  const areas = [...new Set(allData.map(d => d.area).filter(Boolean))].sort();
+  const sel = document.getElementById('areaFilter');
+  sel.innerHTML = '<option value="">Semua Area</option>';
+  areas.forEach(a => {
+    const opt = document.createElement('option');
+    opt.value = a; opt.textContent = a;
+    sel.appendChild(opt);
+  });
+}
+
+// ===== RENDER DIRECTORY =====
+function renderDirectory() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const area = document.getElementById('areaFilter').value;
+
+  let filtered = allData.filter(d => {
+    const matchArea = !area || d.area === area;
+    const matchQ = !q ||
+      d.namaRS.toLowerCase().includes(q) ||
+      d.namaPIC.toLowerCase().includes(q) ||
+      d.noContact.includes(q) ||
+      d.area.toLowerCase().includes(q);
+    return matchArea && matchQ;
+  });
+
+  // Update stats
+  const rsSet = new Set(filtered.map(d => d.namaRS));
+  const areaSet = new Set(filtered.map(d => d.area).filter(Boolean));
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-pill green"><span>${filtered.length}</span> PIC ditemukan</div>
+    <div class="stat-pill"><span>${rsSet.size}</span> Rumah Sakit</div>
+    <div class="stat-pill"><span>${areaSet.size}</span> Area</div>
+  `;
+
+  if (filtered.length === 0) {
+    document.getElementById('directoryList').innerHTML = `
+      <div class="state-box">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><circle cx="18" cy="18" r="11" stroke="#9A9A96" stroke-width="1.4"/><path d="M26 26l7 7" stroke="#9A9A96" stroke-width="1.4" stroke-linecap="round"/><path d="M14 18h8M18 14v8" stroke="#9A9A96" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <p>Tidak ada hasil untuk "<strong>${q || area}</strong>"</p>
+        <small>Coba kata kunci lain atau reset filter</small>
+      </div>`;
+    return;
+  }
+
+  // Group by RS name
+  const grouped = {};
+  filtered.forEach(d => {
+    if (!grouped[d.namaRS]) grouped[d.namaRS] = { area: d.area, pics: [] };
+    grouped[d.namaRS].pics.push(d);
+  });
+
+  // Sort RS names alphabetically
+  const sortedRS = Object.keys(grouped).sort();
+
+  // Group by area for header
+  const byArea = {};
+  sortedRS.forEach(rs => {
+    const a = grouped[rs].area || 'Lainnya';
+    if (!byArea[a]) byArea[a] = [];
+    byArea[a].push(rs);
+  });
+
+  const areasSorted = Object.keys(byArea).sort();
+
+  let html = '';
+  areasSorted.forEach(areaName => {
+    html += `<div class="rs-group"><div class="group-label">${areaName.toUpperCase()}</div><div class="rs-list">`;
+    byArea[areaName].forEach(rsName => {
+      const { pics } = grouped[rsName];
+      const picsHtml = pics.map(p => {
+        const initials = p.namaPIC.replace(/[^a-zA-Z\s]/g,'').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase() || '?';
+        const phone = p.noContact.replace(/\D/g,'');
+        const waNum = phone.startsWith('0') ? '62' + phone.slice(1) : phone;
+        const waLink = `https://wa.me/${waNum}`;
+        return `
+          <div class="pic-row">
+            <div class="pic-avatar">${initials}</div>
+            <div class="pic-info">
+              <div class="pic-name">${p.namaPIC}</div>
+              <div class="pic-phone">${p.noContact}</div>
+            </div>
+            <a href="${waLink}" target="_blank" class="wa-btn">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1A5.5 5.5 0 0 0 1.5 9.2L1 12l2.9-.5A5.5 5.5 0 1 0 6.5 1Z" fill="white" opacity=".9"/><path d="M4.5 4.5c.1.8.5 1.7 1.1 2.4.6.7 1.4 1.2 2.1 1.4" stroke="#25D366" stroke-width="1" stroke-linecap="round"/></svg>
+              WA
+            </a>
+          </div>`;
+      }).join('');
+
+      html += `
+        <div class="rs-card">
+          <div class="rs-card-top">
+            <div class="rs-name">${rsName}</div>
+            <div class="rs-area-tag">${grouped[rsName].area || '-'}</div>
+          </div>
+          <div class="rs-pics">${picsHtml}</div>
+        </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  document.getElementById('directoryList').innerHTML = html;
+}
+
+// ===== FORM =====
+const formFields = ['namaRS','area','namaPIC','noContact'];
+const btn = document.getElementById('btnSubmit');
+const successBox = document.getElementById('successBox');
+const btnLagi = document.getElementById('btnLagi');
+
+function validateForm() {
+  let ok = true;
+  formFields.forEach(id => {
+    const el = document.getElementById('f-' + id);
+    const err = document.getElementById('err-' + id);
+    if (!el.value.trim()) { el.classList.add('error'); err.classList.add('show'); ok = false; }
+    else { el.classList.remove('error'); err.classList.remove('show'); }
+  });
+  return ok;
+}
+
+formFields.forEach(id => {
+  document.getElementById('f-' + id).addEventListener('input', () => {
+    const el = document.getElementById('f-' + id);
+    if (el.value.trim()) { el.classList.remove('error'); document.getElementById('err-' + id).classList.remove('show'); }
+  });
+});
+
+document.getElementById('picForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!validateForm()) return;
+  btn.disabled = true;
+  btn.classList.add('loading');
+
+  const payload = {
+    namaRS:    document.getElementById('f-namaRS').value.trim(),
+    area:      document.getElementById('f-area').value.trim(),
+    namaPIC:   document.getElementById('f-namaPIC').value.trim(),
+    noContact: document.getElementById('f-noContact').value.trim(),
+  };
+
+  try {
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+    successBox.classList.add('show');
+    btnLagi.classList.add('show');
+    btn.style.display = 'none';
+    formFields.forEach(id => document.getElementById('f-' + id).disabled = true);
+    // Reload directory data on next open
+    loaded = false;
+  } catch(err) {
+    alert('Gagal mengirim. Cek koneksi internet dan coba lagi.');
+    btn.disabled = false;
+    btn.classList.remove('loading');
+  }
+});
+
+btnLagi.addEventListener('click', () => {
+  document.getElementById('picForm').reset();
+  successBox.classList.remove('show');
+  btnLagi.classList.remove('show');
+  btn.style.display = '';
+  btn.disabled = false;
+  btn.classList.remove('loading');
+  formFields.forEach(id => {
+    document.getElementById('f-' + id).disabled = false;
+    document.getElementById('f-' + id).classList.remove('error');
+    document.getElementById('err-' + id).classList.remove('show');
+  });
+});
+
+// Load directory on start
+loadDirectory();
+</script>
+</body>
+</html>
